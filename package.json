@@ -8,9 +8,14 @@
   "files": [
     "lib/**/*"
   ],
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "tsc"
+    "build": "tsc",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "repository": {
     "type": "git",
@@ -30,12 +35,16 @@
     "url": "https://github.com/OpenSource03/express-turnstile/issues"
   },
   "homepage": "https://github.com/OpenSource03/express-turnstile#readme",
-  "dependencies": {
-    "express": "^4.18.2",
-    "form-data": "^4.0.0"
+  "peerDependencies": {
+    "express": "^4.17.0 || ^5.0.0"
   },
   "devDependencies": {
-    "typescript": "^4.9.3",
-    "@types/express": "^4.17.14"
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.0.0",
+    "@types/supertest": "^6.0.0",
+    "express": "^5.1.0",
+    "supertest": "^7.1.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   }
 }
